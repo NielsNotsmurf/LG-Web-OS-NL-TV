@@ -1,29 +1,35 @@
 # Nederlandse TV voor LG webOS
 
-Gratis, eenvoudige tv-app voor LG Smart TV's met webOS.
+Gratis zenderhub voor LG Smart TV's met webOS.
 
-## Projectstatus
+## Status
 
-Eerste technische basis. De app bevat een afstandsbedieningsvriendelijke zenderlijst en een player-shell. Er zijn nog geen livestream-URL's opgenomen: voeg alleen officiële of aantoonbaar toegestane streams toe.
+MVP in ontwikkeling. Deze app is een gids naar gratis Nederlandse tv-diensten. Rechtstreeks afspelen wordt alleen ingeschakeld voor streambronnen waarvan de omroep toestemming heeft gegeven of waarvan distributie/embedding aantoonbaar is toegestaan.
 
 ## Ontwikkeling
 
-Deze app gebruikt vanilla HTML, CSS en JavaScript om compatibiliteit met webOS te behouden.
+Vanilla HTML, CSS en JavaScript. Geen backend of hosting nodig voor de app zelf.
 
-1. Installeer de officiële LG webOS TV CLI volgens de [LG webOS TV documentatie](https://webostv.developer.lge.com/develop/tools/cli-installation).
-2. Package de projectmap met `ares-package .`.
-3. Installeer het gegenereerde IPK op een test-tv met Developer Mode en `ares-install`.
+1. Installeer de officiële LG webOS TV CLI: https://webostv.developer.lge.com/develop/tools/cli-installation
+2. Package: `ares-package .`
+3. Installeer op een test-tv met Developer Mode en `ares-install`.
 
-Controleer voor publicatie de actuele LG Seller Lounge-eisen, SDK-versie, ondersteunde codecs en resoluties.
+Controleer voor publicatie de actuele Seller Lounge-eisen, SDK-versie, ondersteunde codecs en resoluties.
 
-## Streambronnen
+## Catalogus
 
-Zendermetadata staat in `src/data/channels.js`. De lijst is bewust leeg totdat officiële/toegestane streambronnen en afspeelvoorwaarden zijn gecontroleerd.
+`src/data/channels.js` bevat zenders en officiële bestemmingspagina's. De Free-TV/IPTV-lijst wordt uitsluitend als onderzoeksbron gebruikt; de stream-URL's zijn niet automatisch geautoriseerd voor integratie.
 
 ## Principes
 
-- Gratis voor gebruikers; geen advertenties of abonnementen.
-- Geen accounts of tracking.
+- Gratis voor gebruikers; geen advertenties, abonnementen, accounts of tracking.
 - Geen DRM-, regiobeperkings- of toegangscontrole-omzeiling.
-- Afspelen alleen via toegestane streambronnen of officiële diensten.
-- UI volledig bedienbaar met de LG-afstandsbediening.
+- Geen streamproxy of eigen herdistributie.
+- Bij ontbrekende toestemming: open de officiële dienst of omroeppagina.
+- Volledig bedienbaar met de LG-afstandsbediening.
+
+## Onderzoeksbronnen
+
+- Free-TV/IPTV Nederland: https://github.com/Free-TV/IPTV/blob/master/lists/netherlands.md
+- NPO online voorwaarden: https://npo.nl/overnpo/algemene-voorwaarden/algemene-voorwaarden-online
+- LG webOS Developer: https://webostv.developer.lge.com/
