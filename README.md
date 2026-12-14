@@ -15,7 +15,7 @@ Bij iedere push naar `main` en bij iedere pull request controleert GitHub Action
 Handmatig bouwen:
 1. Installeer Node.js en npm.
 2. Installeer de officiële CLI: `npm install -g @webos-tools/cli`.
-3. Voer in de projectmap uit: `ares-package . -o dist`.
+3. Voer in de projectmap uit: `ares-package -o dist .`.
 
 Installeren op een eigen tv:
 1. Activeer Developer Mode op de tv.
