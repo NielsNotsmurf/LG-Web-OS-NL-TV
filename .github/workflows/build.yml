@@ -62,7 +62,7 @@ jobs:
       - name: Package installable IPK
         run: |
           mkdir -p dist
-          ares-package . -o dist
+          ares-package -o dist .
       - name: Upload IPK
         uses: actions/upload-artifact@v4
         with:
