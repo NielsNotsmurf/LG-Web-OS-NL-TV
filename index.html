@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Gratis Nederlandse tv op LG webOS">
+  <title>Nederlandse TV</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GRATIS LIVE TELEVISIE</p>
+        <h1>Nederlandse TV</h1>
+      </div>
+      <span class="status" id="status">Kies een zender</span>
+    </header>
+
+    <section class="layout" aria-label="Televisie">
+      <nav class="channels" aria-label="Zenders">
+        <h2>Zenders</h2>
+        <ul id="channel-list"></ul>
+        <p class="hint">Gebruik ↑ ↓ en OK</p>
+      </nav>
+
+      <section class="viewer" aria-label="Videospeler">
+        <div class="screen" id="screen">
+          <div class="placeholder" id="placeholder">
+            <div class="play-mark">▶</div>
+            <h2>Welkom</h2>
+            <p>Selecteer een beschikbare zender.</p>
+          </div>
+          <video id="video" controls playsinline></video>
+        </div>
+        <div class="now-playing">
+          <div>
+            <p class="eyebrow">NU GESELECTEERD</p>
+            <h2 id="now-title">Geen zender geselecteerd</h2>
+          </div>
+          <p id="now-description">Beschikbare zenders verschijnen hier.</p>
+        </div>
+      </section>
+    </section>
+    <footer>Een onafhankelijk initiatief · Alleen officiële of toegestane streams</footer>
+  </main>
+  <script src="src/data/channels.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
