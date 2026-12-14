@@ -1,11 +1,12 @@
 {
   "id": "com.nielsscholtes.nederlandsetv",
-  "version": "0.1.0",
-  "vendor": "Venten met Venten",
+  "version": "0.1.1",
+  "vendor": "Niels Scholtes",
   "type": "web",
   "main": "index.html",
   "title": "Nederlandse TV",
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
-  "resolution": "1920x1080"
+  "resolution": "1920x1080",
+  "appDescription": "Nederlandse landelijke en regionale tv-gids"
 }

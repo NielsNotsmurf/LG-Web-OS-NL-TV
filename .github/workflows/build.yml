@@ -1,13 +1,13 @@
-name: Validate webOS TV guide
+name: Validate and package webOS TV guide
 
 on:
   push:
-    branches: [main, feat/tv-hub-mvp]
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
 jobs:
-  validate:
+  package:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -18,17 +18,30 @@ jobs:
         run: |
           node --check src/app.js
           node --check src/data/channels.js
-      - name: Validate app metadata and referenced files
+      - name: Validate app metadata, icons and catalog
         run: |
           node <<'NODE'
           const fs = require('fs');
           const app = JSON.parse(fs.readFileSync('appinfo.json', 'utf8'));
-          for (const key of ['id', 'version', 'vendor', 'type', 'main', 'title']) {
+          for (const key of ['id', 'version', 'vendor', 'type', 'main', 'title', 'icon', 'largeIcon']) {
             if (!app[key]) throw new Error('Missing appinfo.json field: ' + key);
           }
-          if (!fs.existsSync(app.main)) throw new Error('Missing main file: ' + app.main);
+          if (!/^\d+\.\d+\.\d+$/.test(app.version)) throw new Error('Version must use x.y.z');
+          for (const file of [app.main, app.icon, app.largeIcon]) {
+            if (!fs.existsSync(file)) throw new Error('Missing app asset: ' + file);
+          }
+          const dimensions = (file) => {
+            const b = fs.readFileSync(file);
+            if (b.toString('hex', 0, 8) !== '89504e470d0a1a0a') throw new Error(file + ' is not PNG');
+            return [b.readUInt32BE(16), b.readUInt32BE(20)];
+          };
+          const small = dimensions(app.icon);
+          const large = dimensions(app.largeIcon);
+          if (small[0] !== 80 || small[1] !== 80) throw new Error('Small icon must be 80x80');
+          if (large[0] !== 130 || large[1] !== 130) throw new Error('Large icon must be 130x130');
+          const html = fs.readFileSync(app.main, 'utf8');
           for (const id of ['channel-list', 'service-count', 'detail-title', 'detail-description', 'detail-status', 'open-service', 'channel-search', 'empty-state']) {
-            if (!fs.readFileSync(app.main, 'utf8').includes('id="' + id + '"')) throw new Error('Missing UI element: ' + id);
+            if (!html.includes('id="' + id + '"')) throw new Error('Missing UI element: ' + id);
           }
           const vm = require('vm');
           const context = { window: {} };
@@ -42,5 +55,18 @@ jobs:
             ids.add(channel.id);
             if (!/^https:\/\//.test(channel.url)) throw new Error('Non-HTTPS destination: ' + channel.id);
           }
-          console.log('Validated ' + channels.length + ' channels and app metadata.');
+          console.log('Validated app metadata, 80x80 and 130x130 PNG icons, and ' + channels.length + ' channels.');
           NODE
+      - name: Install official webOS CLI
+        run: npm install --global @webos-tools/cli
+      - name: Package installable IPK
+        run: |
+          mkdir -p dist
+          ares-package . -o dist
+      - name: Upload IPK
+        uses: actions/upload-artifact@v4
+        with:
+          name: nederlandse-tv-webos-ipk
+          path: dist/*.ipk
+          if-no-files-found: error
+          retention-days: 30
