@@ -5,30 +5,33 @@ Privé te installeren zenderapp voor LG webOS.
 ## Functionaliteit
 - 20 landelijke en regionale zenders.
 - Zoeken en filteren.
-- Volledig bedienbare zendergids met de LG-afstandsbediening.
-- Ingebouwde HTML5-videospeler voor rechtstreekse streams.
-- Terugkeren naar de zendergids, pauzeren en dempen.
-- Geen externe omroepwebsites meer openen.
+- Bediening met de LG-afstandsbediening.
+- Ingebouwde HTML5-videospeler met HLS-ondersteuning.
+- Pauzeren, dempen en terugkeren naar de zendergids.
 
-## Streams toevoegen
-Elke zender heeft een `streamUrl` in `src/data/channels.js`. Vul daar een directe stream-URL in die op de betreffende webOS-tv afspeelbaar is (bij voorkeur HLS `.m3u8`). De speler gebruikt de ingebouwde webOS-browservideospeler. Een zender blijft niet-afspeelbaar zolang er geen stream-URL is geconfigureerd.
+## Streamstatus
+De 13 regionale zenders zijn alvast voorzien van directe HLS-kandidaten uit de publiek beschikbare, community-onderhouden [IPTV-Global Netherlands-playlist](https://github.com/Televison/IPTV-Global/blob/master/playlists/playlist_netherlands.m3u8). Dit is geen door de omroepen bevestigde bronlijst: streams kunnen offline gaan, technisch incompatibel zijn of beperkingen hebben. Ze moeten nog op de beoogde LG-tv worden afgespeeld en gecontroleerd.
 
-De huidige catalogus bevat nog geen geverifieerde stream-URL's. De speler en bediening zijn ingebouwd; het koppelen en testen van echte zenderfeeds is de resterende stap. Een publiek vindbare URL is niet automatisch een toegestane of stabiele bron.
+De zeven landelijke zenders hebben nog geen streambron. NPO geeft expliciet aan dat NPO Start-livestreams niet in externe apps mogen worden ingebed; daarom zijn die streams niet opgenomen. Voor SBS6, Net5, Veronica en SBS9 is nog geen betrouwbare, toegestane directe feed bevestigd.
+
+## Techniek
+Elke zender gebruikt `streamUrl` in `src/data/channels.js`. De speler gebruikt de native HTML5-videospeler van webOS. LG documenteert HLS als ondersteund protocol; exacte codec-, playlist- en modelcompatibiliteit blijft afhankelijk van de tv.
 
 ## Installatiepakket
-Bij iedere push naar `main` en bij iedere pull request controleert GitHub Actions de bronbestanden, appmetadata, iconen en zendercatalogus. Daarna bouwt de workflow een webOS-installatiepakket (.ipk) met de officiële LG webOS CLI. Het pakket verschijnt als workflow-artifact met de naam `nederlandse-tv-webos-ipk`.
+GitHub Actions valideert de app en bouwt een webOS-installatiepakket (.ipk). Het artifact heet `nederlandse-tv-webos-ipk`.
 
 Handmatig bouwen:
 1. Installeer Node.js en npm.
 2. Installeer de officiële CLI: `npm install -g @webos-tools/cli`.
 3. Voer uit: `ares-package -o dist .`.
 
-Installeren op je eigen tv:
+Installeren:
 1. Activeer Developer Mode op de tv.
 2. Registreer de tv met `ares-setup-device`.
 3. Installeer met `ares-install --device <device-name> <package.ipk>`.
 4. Start met `ares-launch --device <device-name> com.nielsscholtes.nederlandsetv`.
 
-## LG-documentatie
-- [webOS CLI-installatie](https://webostv.developer.lge.com/develop/tools/cli-installation)
-- [Streaming-protocolondersteuning](https://webostv.developer.lge.com/develop/specifications/streaming-protocol-drm)
+## Documentatie
+- [LG streaming-protocolondersteuning](https://webostv.developer.lge.com/develop/specifications/streaming-protocol-drm)
+- [LG HLS troubleshooting](https://webostv.developer.lge.com/faq/streaming-http-live-streaming-hls-troubleshooting)
+- [NPO Start servicevoorwaarden en embedinformatie](https://npo.nl/service/npo-start)
