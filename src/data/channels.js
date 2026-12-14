@@ -23,49 +23,49 @@ window.TV_CHANNELS = [
     name: "NPO 1",
     group: "Landelijk",
     description: "Publieke omroep",
-    streamUrl: null
+    streamUrl: null // Plak hier later de directe streamlink
   },
   {
     id: "npo-2",
     name: "NPO 2",
     group: "Landelijk",
     description: "Publieke omroep",
-    streamUrl: null
+    streamUrl: null // Plak hier later de directe streamlink
   },
   {
     id: "npo-3",
     name: "NPO 3",
     group: "Landelijk",
     description: "Publieke omroep",
-    streamUrl: null
+    streamUrl: null // Plak hier later de directe streamlink
   },
   {
     id: "sbs6",
     name: "SBS6",
     group: "Landelijk",
     description: "Talpa-zender",
-    streamUrl: null
+    streamUrl: null // Plak hier later de directe streamlink
   },
   {
     id: "net5",
     name: "Net5",
     group: "Landelijk",
     description: "Talpa-zender",
-    streamUrl: null
+    streamUrl: null // Plak hier later de directe streamlink
   },
   {
     id: "veronica",
     name: "Veronica",
     group: "Landelijk",
     description: "Talpa-zender",
-    streamUrl: null
+    streamUrl: null // Plak hier later de directe streamlink
   },
   {
     id: "sbs9",
     name: "SBS9",
     group: "Landelijk",
     description: "Talpa-zender",
-    streamUrl: null
+    streamUrl: null // Plak hier later de directe streamlink
   },
   {
     id: "omrop-fryslan",
