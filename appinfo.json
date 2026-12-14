@@ -1,0 +1,11 @@
+{
+  "id": "com.nielsscholtes.nederlandsetv",
+  "version": "0.1.0",
+  "vendor": "Venten met Venten",
+  "type": "web",
+  "main": "index.html",
+  "title": "Nederlandse TV",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "resolution": "1920x1080"
+}
