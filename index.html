@@ -3,7 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Een overzicht van gratis Nederlandse tv-diensten op LG webOS">
+  <meta name="description" content="Vind gratis Nederlandse tv-zenders en regionale omroepen op LG webOS.">
+  <meta name="theme-color" content="#080c14">
   <title>Nederlandse TV</title>
   <link rel="stylesheet" href="src/styles.css">
 </head>
@@ -11,24 +12,33 @@
   <main class="app">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-mark">NL</div>
+        <div class="brand-mark" aria-hidden="true">NL</div>
         <div><p class="eyebrow">GRATIS KIJKEN</p><h1>Nederlandse TV</h1></div>
       </div>
       <div class="top-meta"><span class="live-dot"></span><span>TV-gids</span></div>
     </header>
     <section class="intro">
-      <div><p class="eyebrow">WELKOM</p><h2>Wat wil je kijken?</h2><p class="subheading">Vind Nederlandse zenders en gratis streamingdiensten op één plek.</p></div>
-      <div class="remote-hint">NAVIGEER MET JE AFSTANDSBEDIENING <span>↑ ↓</span> <span>OK</span></div>
+      <div><p class="eyebrow">WELKOM</p><h2>Wat wil je kijken?</h2><p class="subheading">Landelijke zenders en regionale omroepen op één plek.</p></div>
+      <div class="remote-hint">AFSTANDSBEDIENING <span>↑ ↓ ← →</span> <span>OK</span></div>
     </section>
-    <section class="catalog" aria-label="Tv-diensten">
+    <section class="catalog" aria-label="Tv-zenders">
+      <div class="toolbar">
+        <nav class="filters" aria-label="Filter zenders">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true">Alle zenders</button>
+          <button type="button" class="filter" data-filter="landelijk" aria-pressed="false">Landelijk</button>
+          <button type="button" class="filter" data-filter="regionaal" aria-pressed="false">Regionaal</button>
+        </nav>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="channel-search" type="search" placeholder="Zoek een zender" autocomplete="off"></label>
+      </div>
       <div class="section-heading"><h2>Gratis tv &amp; omroepen</h2><span id="service-count"></span></div>
       <div id="channel-list" class="channel-grid"></div>
+      <p id="empty-state" class="empty-state" hidden>Geen zenders gevonden. Pas je zoekopdracht aan.</p>
     </section>
     <section class="details" aria-live="polite">
-      <div class="details-copy"><p class="eyebrow">GEMAAKT VOOR LG TV</p><h2 id="detail-title">Kies een zender</h2><p id="detail-description">Selecteer een tegel voor informatie en kijkmogelijkheden.</p></div>
-      <div class="details-action"><span id="detail-status">Officiële dienst</span><button id="open-service" type="button" disabled>Open dienst <span>↗</span></button></div>
+      <div class="details-copy"><p class="eyebrow">OFFICIËLE KIJKMOGELIJKHEDEN</p><h2 id="detail-title">Kies een zender</h2><p id="detail-description">Selecteer een tegel voor informatie en kijkmogelijkheden.</p></div>
+      <div class="details-action"><span id="detail-status">Officiële dienst</span><button id="open-service" type="button" disabled>Open website <span>↗</span></button></div>
     </section>
-    <footer><span>Een gratis onafhankelijke tv-gids</span><span>Beschikbaarheid en voorwaarden verschillen per omroep</span></footer>
+    <footer><span>Gratis onafhankelijke tv-gids</span><span>Je kijkt via de officiële website van de omroep</span></footer>
   </main>
   <script src="src/data/channels.js"></script>
   <script src="src/app.js"></script>
