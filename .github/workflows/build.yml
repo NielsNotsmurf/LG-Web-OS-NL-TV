@@ -40,7 +40,7 @@ jobs:
           if (small[0] !== 80 || small[1] !== 80) throw new Error('Small icon must be 80x80');
           if (large[0] !== 130 || large[1] !== 130) throw new Error('Large icon must be 130x130');
           const html = fs.readFileSync(app.main, 'utf8');
-          for (const id of ['channel-list', 'service-count', 'detail-title', 'detail-description', 'detail-status', 'open-service', 'channel-search', 'empty-state']) {
+          for (const id of ['channel-list', 'service-count', 'detail-title', 'detail-description', 'detail-status', 'open-service', 'channel-search', 'empty-state', 'player-screen', 'live-video', 'close-player']) {
             if (!html.includes('id="' + id + '"')) throw new Error('Missing UI element: ' + id);
           }
           const vm = require('vm');
@@ -50,12 +50,12 @@ jobs:
           if (!Array.isArray(channels) || channels.length !== 20) throw new Error('Expected 20 channels');
           const ids = new Set();
           for (const channel of channels) {
-            if (!channel.id || !channel.name || !channel.group || !channel.url) throw new Error('Incomplete channel: ' + JSON.stringify(channel));
+            if (!channel.id || !channel.name || !channel.group || !Object.hasOwn(channel, 'streamUrl')) throw new Error('Incomplete channel: ' + JSON.stringify(channel));
             if (ids.has(channel.id)) throw new Error('Duplicate channel id: ' + channel.id);
             ids.add(channel.id);
-            if (!/^https:\/\//.test(channel.url)) throw new Error('Non-HTTPS destination: ' + channel.id);
+            if (channel.streamUrl && !/^https:\/\//.test(channel.streamUrl)) throw new Error('Non-HTTPS stream: ' + channel.id);
           }
-          console.log('Validated app metadata, 80x80 and 130x130 PNG icons, and ' + channels.length + ' channels.');
+          console.log('Validated app metadata, icons, player UI and ' + channels.length + ' channels.');
           NODE
       - name: Install official webOS CLI
         run: npm install --global @webos-tools/cli

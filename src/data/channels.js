@@ -1,97 +1,33 @@
 /*
- * Zendercatalogus. Alleen officiële bestemmingspagina's zijn geconfigureerd.
- * Directe HLS-playback blijft uitgeschakeld totdat distributie-/embedrechten
- * en compatibiliteit met LG webOS voor de specifieke stream zijn bevestigd.
+ * Zendercatalogus. streamUrl wordt gevuld met een rechtstreeks afspeelbare
+ * stream-URL zodra een toegestane en technisch compatibele bron is bevestigd.
+ * Gebruik HLS (.m3u8) of een webOS-ondersteund mediaformaat.
  */
 window.TV_CHANNELS = [
-  {
-    id: "npo-1",
-    name: "NPO 1",
-    group: "Landelijk",
-    description: "Publieke omroep · officiële gratis kijkdienst",
-    access: "external",
-    url: "https://npo.nl/start",
-    provider: "NPO Start",
-    availability: "Gratis aanbod; bekijk via de officiële NPO-dienst."
-  },
-  {
-    id: "npo-2",
-    name: "NPO 2",
-    group: "Landelijk",
-    description: "Publieke omroep · officiële gratis kijkdienst",
-    access: "external",
-    url: "https://npo.nl/start",
-    provider: "NPO Start",
-    availability: "Gratis aanbod; bekijk via de officiële NPO-dienst."
-  },
-  {
-    id: "npo-3",
-    name: "NPO 3",
-    group: "Landelijk",
-    description: "Publieke omroep · officiële gratis kijkdienst",
-    access: "external",
-    url: "https://npo.nl/start",
-    provider: "NPO Start",
-    availability: "Gratis aanbod; bekijk via de officiële NPO-dienst."
-  },
-  {
-    id: "sbs6",
-    name: "SBS6",
-    group: "Landelijk",
-    description: "Talpa-zender · gratis aanbod via KIJK",
-    access: "external",
-    url: "https://www.kijk.nl/",
-    provider: "KIJK",
-    availability: "Bekijk live- en on-demandmogelijkheden in de officiële KIJK-dienst."
-  },
-  {
-    id: "net5",
-    name: "Net5",
-    group: "Landelijk",
-    description: "Talpa-zender · gratis aanbod via KIJK",
-    access: "external",
-    url: "https://www.kijk.nl/",
-    provider: "KIJK",
-    availability: "Bekijk live- en on-demandmogelijkheden in de officiële KIJK-dienst."
-  },
-  {
-    id: "veronica",
-    name: "Veronica",
-    group: "Landelijk",
-    description: "Talpa-zender · gratis aanbod via KIJK",
-    access: "external",
-    url: "https://www.kijk.nl/",
-    provider: "KIJK",
-    availability: "Bekijk live- en on-demandmogelijkheden in de officiële KIJK-dienst."
-  },
-  {
-    id: "sbs9",
-    name: "SBS9",
-    group: "Landelijk",
-    description: "Talpa-zender · gratis aanbod via KIJK",
-    access: "external",
-    url: "https://www.kijk.nl/",
-    provider: "KIJK",
-    availability: "Bekijk live- en on-demandmogelijkheden in de officiële KIJK-dienst."
-  },
-  ...[
-    ["omrop-fryslan", "Omrop Fryslân", "https://www.omropfryslan.nl/"],
-    ["rtv-noord", "RTV Noord", "https://www.rtvnoord.nl/"],
-    ["rtv-drenthe", "RTV Drenthe", "https://www.rtvdrenthe.nl/"],
-    ["rtv-oost", "RTV Oost", "https://www.rtvoost.nl/"],
-    ["omroep-gelderland", "Omroep Gelderland", "https://www.gld.nl/"],
-    ["rtv-utrecht", "RTV Utrecht", "https://www.rtvutrecht.nl/"],
-    ["omroep-flevoland", "Omroep Flevoland", "https://www.omroepflevoland.nl/"],
-    ["nh-nieuws", "NH Nieuws", "https://www.nhnieuws.nl/"],
-    ["rtv-rijnmond", "RTV Rijnmond", "https://www.rijnmond.nl/"],
-    ["omroep-west", "Omroep West", "https://www.omroepwest.nl/"],
-    ["omroep-zeeland", "Omroep Zeeland", "https://www.omroepzeeland.nl/"],
-    ["omroep-brabant", "Omroep Brabant", "https://www.omroepbrabant.nl/"],
-    ["l1", "L1", "https://www.l1.nl/"]
-  ].map(([id, name, url]) => ({
-    id, name, group: "Regionaal",
-    description: "Regionale publieke omroep",
-    access: "external", url, provider: name,
-    availability: "Officiële omroeppagina; rechtstreekse streamintegratie nog niet geverifieerd."
-  }))
-];
+  ["npo-1", "NPO 1", "Landelijk", "Publieke omroep"],
+  ["npo-2", "NPO 2", "Landelijk", "Publieke omroep"],
+  ["npo-3", "NPO 3", "Landelijk", "Publieke omroep"],
+  ["sbs6", "SBS6", "Landelijk", "Talpa-zender"],
+  ["net5", "Net5", "Landelijk", "Talpa-zender"],
+  ["veronica", "Veronica", "Landelijk", "Talpa-zender"],
+  ["sbs9", "SBS9", "Landelijk", "Talpa-zender"],
+  ["omrop-fryslan", "Omrop Fryslân", "Regionaal", "Regionale publieke omroep"],
+  ["rtv-noord", "RTV Noord", "Regionaal", "Regionale publieke omroep"],
+  ["rtv-drenthe", "RTV Drenthe", "Regionaal", "Regionale publieke omroep"],
+  ["rtv-oost", "RTV Oost", "Regionaal", "Regionale publieke omroep"],
+  ["omroep-gelderland", "Omroep Gelderland", "Regionaal", "Regionale publieke omroep"],
+  ["rtv-utrecht", "RTV Utrecht", "Regionaal", "Regionale publieke omroep"],
+  ["omroep-flevoland", "Omroep Flevoland", "Regionaal", "Regionale publieke omroep"],
+  ["nh-nieuws", "NH Nieuws", "Regionaal", "Regionale publieke omroep"],
+  ["rtv-rijnmond", "RTV Rijnmond", "Regionaal", "Regionale publieke omroep"],
+  ["omroep-west", "Omroep West", "Regionaal", "Regionale publieke omroep"],
+  ["omroep-zeeland", "Omroep Zeeland", "Regionaal", "Regionale publieke omroep"],
+  ["omroep-brabant", "Omroep Brabant", "Regionaal", "Regionale publieke omroep"],
+  ["l1", "L1", "Regionaal", "Regionale publieke omroep"]
+].map(([id, name, group, description]) => ({
+  id,
+  name,
+  group,
+  description,
+  streamUrl: null
+}));
