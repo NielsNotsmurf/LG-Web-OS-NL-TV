@@ -1,0 +1,31 @@
+name: Build webOS TV app
+
+on:
+  push:
+    branches: [main, feat/tv-hub-mvp]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate app files
+        run: |
+          node --check src/app.js
+          node --check src/data/channels.js
+          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('appinfo.json','utf8')); if(!m.id || !m.main || !fs.existsSync(m.main)) process.exit(1);"
+      - name: Install webOS TV CLI
+        run: npm install --global @webosose/ares-cli
+      - name: Package IPK
+        run: ares-package .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nederlandse-tv-webos-ipk
+          path: "*.ipk"
+          if-no-files-found: error
+          retention-days: 14
