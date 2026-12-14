@@ -1,29 +1,27 @@
 # Nederlandse TV voor LG webOS
 
-Gratis, eenvoudige tv-app voor LG Smart TV's met webOS.
+Gratis zendergids voor LG Smart TV's met webOS.
 
-## Projectstatus
+## Wat werkt
+- 20 Nederlandse landelijke en regionale zenders in één catalogus.
+- Filters voor landelijk en regionaal, plus zoeken op zendernaam.
+- Navigatie met de LG-afstandsbediening (pijltjes en OK).
+- Opent de officiële website van de geselecteerde omroep via de tv-browser.
+- Geen account, advertenties, tracking, backend of abonnement.
 
-Eerste technische basis. De app bevat een afstandsbedieningsvriendelijke zenderlijst en een player-shell. Er zijn nog geen livestream-URL's opgenomen: voeg alleen officiële of aantoonbaar toegestane streams toe.
+## Belangrijke beperking
+Dit is een zendergids, nog geen geïntegreerde livestreamspeler. De catalogus bevat officiële websites, geen directe HLS-streams. Rechtstreeks afspelen wordt pas toegevoegd als de omroep de stream voor embedding/distributie toestaat en de stream op de betreffende webOS-versies technisch is getest. Een publiek vindbare stream-URL is op zichzelf geen toestemming.
 
-## Ontwikkeling
+De LG-documentatie bevestigt dat HLS op webOS TV wordt ondersteund, maar noemt ook beperkingen voor bepaalde HLS-tags en mediastreams: https://webostv.developer.lge.com/develop/specifications/streaming-protocol-drm
 
-Deze app gebruikt vanilla HTML, CSS en JavaScript om compatibiliteit met webOS te behouden.
+## Bouwen en installeren
+1. Installeer de officiële LG webOS TV CLI: https://webostv.developer.lge.com/develop/tools/cli-installation
+2. Package vanuit de projectmap: `ares-package .`
+3. Activeer Developer Mode op de tv.
+4. Registreer de tv met `ares-setup-device`.
+5. Installeer het IPK met `ares-install --device <device-name> <package.ipk>`.
 
-1. Installeer de officiële LG webOS TV CLI volgens de [LG webOS TV documentatie](https://webostv.developer.lge.com/develop/tools/cli-installation).
-2. Package de projectmap met `ares-package .`.
-3. Installeer het gegenereerde IPK op een test-tv met Developer Mode en `ares-install`.
-
-Controleer voor publicatie de actuele LG Seller Lounge-eisen, SDK-versie, ondersteunde codecs en resoluties.
-
-## Streambronnen
-
-Zendermetadata staat in `src/data/channels.js`. De lijst is bewust leeg totdat officiële/toegestane streambronnen en afspeelvoorwaarden zijn gecontroleerd.
-
-## Principes
-
-- Gratis voor gebruikers; geen advertenties of abonnementen.
-- Geen accounts of tracking.
-- Geen DRM-, regiobeperkings- of toegangscontrole-omzeiling.
-- Afspelen alleen via toegestane streambronnen of officiële diensten.
-- UI volledig bedienbaar met de LG-afstandsbediening.
+## Bronnen
+- Free-TV/IPTV Nederland (alleen als ontdek-/onderzoeksbron): https://github.com/Free-TV/IPTV/blob/master/lists/netherlands.md
+- LG webOS TV Developer: https://webostv.developer.lge.com/
+- NPO online voorwaarden: https://npo.nl/overnpo/algemene-voorwaarden/algemene-voorwaarden-online

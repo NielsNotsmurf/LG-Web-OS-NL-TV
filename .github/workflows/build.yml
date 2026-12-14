@@ -1,0 +1,46 @@
+name: Validate webOS TV guide
+
+on:
+  push:
+    branches: [main, feat/tv-hub-mvp]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate JavaScript
+        run: |
+          node --check src/app.js
+          node --check src/data/channels.js
+      - name: Validate app metadata and referenced files
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const app = JSON.parse(fs.readFileSync('appinfo.json', 'utf8'));
+          for (const key of ['id', 'version', 'vendor', 'type', 'main', 'title']) {
+            if (!app[key]) throw new Error('Missing appinfo.json field: ' + key);
+          }
+          if (!fs.existsSync(app.main)) throw new Error('Missing main file: ' + app.main);
+          for (const id of ['channel-list', 'service-count', 'detail-title', 'detail-description', 'detail-status', 'open-service', 'channel-search', 'empty-state']) {
+            if (!fs.readFileSync(app.main, 'utf8').includes('id="' + id + '"')) throw new Error('Missing UI element: ' + id);
+          }
+          const vm = require('vm');
+          const context = { window: {} };
+          vm.runInNewContext(fs.readFileSync('src/data/channels.js', 'utf8'), context);
+          const channels = context.window.TV_CHANNELS;
+          if (!Array.isArray(channels) || channels.length !== 20) throw new Error('Expected 20 channels');
+          const ids = new Set();
+          for (const channel of channels) {
+            if (!channel.id || !channel.name || !channel.group || !channel.url) throw new Error('Incomplete channel: ' + JSON.stringify(channel));
+            if (ids.has(channel.id)) throw new Error('Duplicate channel id: ' + channel.id);
+            ids.add(channel.id);
+            if (!/^https:\/\//.test(channel.url)) throw new Error('Non-HTTPS destination: ' + channel.id);
+          }
+          console.log('Validated ' + channels.length + ' channels and app metadata.');
+          NODE
