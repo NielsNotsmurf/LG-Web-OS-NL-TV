@@ -161,8 +161,8 @@
     const col = selected % cols;
     let next = selected;
 
-    if (key === "ArrowRight") next = Math.min(selected + 1, visible.length - 1);
-    if (key === "ArrowLeft") next = Math.max(selected - 1, 0);
+    if (key === "ArrowRight" && col < cols - 1 && selected + 1 < visible.length) next = selected + 1;
+    if (key === "ArrowLeft" && col > 0) next = selected - 1;
     if (key === "ArrowDown") {
       const candidate = selected + cols;
       if (candidate < visible.length) next = candidate;
@@ -236,7 +236,7 @@
         focusCard(selected);
       } else if (key === "ArrowLeft") {
         event.preventDefault();
-        search.focus();
+        focusCard(selected);
       }
     }
   });
