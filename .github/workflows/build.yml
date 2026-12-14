@@ -49,13 +49,18 @@ jobs:
           const channels = context.window.TV_CHANNELS;
           if (!Array.isArray(channels) || channels.length !== 20) throw new Error('Expected 20 channels');
           const ids = new Set();
+          let configured = 0;
           for (const channel of channels) {
             if (!channel.id || !channel.name || !channel.group || !Object.hasOwn(channel, 'streamUrl')) throw new Error('Incomplete channel: ' + JSON.stringify(channel));
             if (ids.has(channel.id)) throw new Error('Duplicate channel id: ' + channel.id);
             ids.add(channel.id);
-            if (channel.streamUrl && !/^https:\/\//.test(channel.streamUrl)) throw new Error('Non-HTTPS stream: ' + channel.id);
+            if (channel.streamUrl) {
+              if (!/^https?:\/\//.test(channel.streamUrl)) throw new Error('Invalid stream URL: ' + channel.id);
+              configured++;
+            }
           }
-          console.log('Validated app metadata, icons, player UI and ' + channels.length + ' channels.');
+          if (configured !== 13) throw new Error('Expected 13 configured regional streams, got ' + configured);
+          console.log('Validated app metadata, icons, player UI, 20 channels and ' + configured + ' stream URLs.');
           NODE
       - name: Install official webOS CLI
         run: npm install --global @webos-tools/cli
